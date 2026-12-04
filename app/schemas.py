@@ -26,7 +26,18 @@ class ProjectOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     name: str
-    task: list[TaskCreate] = []
+    created_by: int | None
+    created_at: datetime
+
+class ProjectSimple(BaseModel):
+    id: int
+    name: str
+
+class ProjectWithTaskOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    tasks: list[TaskOut] = []
     created_by: int | None
     created_at: datetime
 
@@ -41,6 +52,16 @@ class TaskOut(BaseModel):
     id: int
     name: str
     user: int
-    project_id: int
-    created_by: int
+    project: ProjectSimple | None
+    created_by: int | None
     created_at: datetime
+    status: str
+
+class TaskUpdate(BaseModel):
+    name: str | None = None
+    status: str | None = None
+    user: int | None = None
+    project_id: int | None = None
+
+
+

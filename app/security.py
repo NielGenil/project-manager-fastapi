@@ -32,3 +32,11 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     if not user:
         raise error
     return user
+
+def required_role(*roles: str):
+    def checker(user: models.User = Depends(get_current_user)):
+        allowed_roles = [role.lower() for role in roles]
+        if user.role.lower() not in allowed_roles:
+            raise HTTPException(403, "Not allowed")
+        return user
+    return checker
